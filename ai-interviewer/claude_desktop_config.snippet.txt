@@ -1,0 +1,38 @@
+Claude Desktop is the RECOMMENDED host — MCP Apps (SEP-1865) has been stable
+there since January 26, 2026.
+
+Settings → Developer → Edit Config, then merge this block. Replace the two
+absolute paths with wherever you actually unzipped this folder — on Windows
+that will look like "C:\\Users\\you\\...\\ai-interviewer" (double backslashes
+in JSON, or use forward slashes, both work):
+
+{
+  "mcpServers": {
+    "ai-interviewer": {
+      "command": "python",
+      "args": ["C:\\Users\\Goutham\\Pictures\\ai-interviewer\\server.py"],
+      "env": {
+        "MCP_WIRE_LOG": "C:\\Users\\Goutham\\Pictures\\ai-interviewer\\wire.log"
+      }
+    }
+  }
+}
+
+THE BUG THIS FIXES: the previous version of this file used
+  "args": ["-m", "mcpapps.server"]
+which tries to run a Python PACKAGE called "mcpapps" that does not exist in
+this project — the actual file is a flat server.py at the project root. That
+mismatch is the single most likely reason nothing was rendering: Claude
+Desktop was almost certainly failing to even launch the process, with a
+ModuleNotFoundError you'd only see by checking the logs (see below).
+
+After editing, fully QUIT Claude Desktop (not just close the window) and
+reopen it — it does not hot-reload MCP server config.
+
+HOW TO ACTUALLY SEE WHAT WENT WRONG, if this still doesn't render:
+Settings → Developer → Open Logs Folder. Look for the ai-interviewer log
+file. Every line this server prints via diag() — including the exact
+capabilities Claude Desktop declared during the handshake — lands there.
+That log is the fastest way to tell a launch failure (you'll see nothing at
+all, or a Python traceback) apart from a rendering failure (the server logs
+normally, ui_supported ends up True, but no widget appears).
