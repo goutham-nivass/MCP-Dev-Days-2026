@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Agent Journey — Curated vs Uncurated</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #111827, #05070b 65%);
+  color: #e5e7eb;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  padding: 24px;
+}
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 18px; max-width: 1300px; margin-left: auto; margin-right: auto;
+}
+.title { font-size: 26px; font-weight: 750; }
+.subtitle { color: #8b95a7; margin-top: 4px; font-size: 13px; }
+.controls { display: flex; align-items: center; gap: 10px; }
+.live {
+  display: flex; align-items: center; gap: 8px; padding: 7px 13px;
+  border-radius: 999px; background: #0b2e20; border: 1px solid #17663f;
+  color: #4ade80; font-size: 12.5px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80;
+      box-shadow: 0 0 12px #4ade80; }
+.reset-btn {
+  padding: 7px 14px; border-radius: 999px; border: 1px solid #3a4356;
+  background: #1a2130; color: #cbd5e1; font-size: 12.5px; cursor: pointer;
+}
+.reset-btn:hover { background: #232b3d; }
+.mission {
+  max-width: 1300px; margin: 0 auto 18px; border: 1px solid #273244;
+  border-radius: 16px; padding: 16px 20px; background: rgba(15,23,42,.7);
+}
+.mission-label { color: #8b95a7; font-size: 11px; text-transform: uppercase;
+                letter-spacing: .08em; margin-bottom: 6px; }
+.mission-text { font-size: 17px; font-weight: 650; }
+.arena {
+  max-width: 1300px; margin: 0 auto; display: grid;
+  grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;
+}
+.surface {
+  max-width: 1300px; margin: 0 auto 10px; border: 1px solid #2d3348;
+  border-radius: 18px; padding: 22px 26px; background: rgba(20,20,35,.55);
+}
+.surface-head { text-align: center; margin-bottom: 18px; }
+.surface-title { font-size: 16px; font-weight: 750; }
+.surface-sub { font-size: 12px; color: #6b7280; margin-top: 4px; }
+.surface-cols {
+  display: grid; grid-template-columns: 1fr 120px 1fr; gap: 18px;
+  align-items: center;
+}
+.surface-col { text-align: center; }
+.surface-label { font-size: 11px; font-weight: 800; letter-spacing: .08em;
+                 margin-bottom: 6px; }
+.surface-label.red { color: #f87171; }
+.surface-label.green { color: #34d399; }
+.surface-big { font-size: 46px; font-weight: 800; line-height: 1; }
+.surface-unit { font-size: 11px; color: #6b7280; margin-top: 2px; margin-bottom: 10px; }
+.surface-bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.06);
+              overflow: hidden; margin-bottom: 8px; }
+.surface-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+.surface-fill.red { background: linear-gradient(90deg, #f87171, #ef4444); }
+.surface-fill.green { background: linear-gradient(90deg, #34d399, #10b981); }
+.surface-detail { font-size: 12px; color: #9ca3af; }
+.surface-vs { text-align: center; }
+.surface-ratio { font-size: 30px; font-weight: 800; color: #fbbf24; }
+.surface-ratio-label { font-size: 10.5px; color: #6b7280; margin-top: 2px; }
+.surface-footnote {
+  text-align: center; font-size: 12.5px; color: #8b95a7; margin-top: 16px;
+  padding-top: 14px; border-top: 1px solid #263449;
+}
+.race-label {
+  max-width: 1300px; margin: 0 auto 12px; text-align: center;
+  font-size: 13px; color: #6b7280; font-style: italic;
+}
+.col {
+  border: 1px solid #273244; border-radius: 16px; padding: 18px;
+  background: rgba(15,23,42,.55); min-height: 420px;
+}
+.col-head { display: flex; justify-content: space-between; align-items: baseline;
+           margin-bottom: 14px; }
+.col-title { font-size: 15px; font-weight: 750; letter-spacing: .02em; }
+.col.uncurated .col-title { color: #f87171; }
+.col.curated .col-title { color: #34d399; }
+.col-count { font-size: 12px; color: #64748b; }
+.journey { position: relative; padding-left: 44px; }
+.journey::before {
+  content: ""; position: absolute; left: 16px; top: 4px; bottom: 4px;
+  width: 2px; background: #263449;
+}
+.step { position: relative; margin-bottom: 12px; animation: appear .3s ease; }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); }
+                    to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0px rgba(52,211,153,0); }
+                   50% { box-shadow: 0 0 34px rgba(52,211,153,.5); }
+                   100% { box-shadow: 0 0 0px rgba(52,211,153,0); } }
+@keyframes pop { 0% { transform: scale(.85); opacity: 0; }
+                 60% { transform: scale(1.06); }
+                 100% { transform: scale(1); opacity: 1; } }
+.number {
+  position: absolute; left: -44px; top: 12px; width: 32px; height: 32px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: #0f172a; border: 2px solid #334155; color: #94a3b8;
+  font-weight: 750; font-size: 12.5px; z-index: 2;
+}
+.card {
+  border: 1px solid #263449; background: rgba(15,23,42,.9);
+  border-radius: 12px; padding: 12px 14px; display: flex;
+  justify-content: space-between; align-items: center; gap: 12px;
+}
+.tool { font-size: 14.5px; font-weight: 700; font-family: "SF Mono", Consolas, monospace; }
+.server { color: #7c8ba1; font-size: 11px; margin-top: 2px; }
+.card.exploring { border-color: #334155; }
+.card.correct-early { border-color: #d97706; background: linear-gradient(90deg, rgba(217,119,6,.10), rgba(15,23,42,.9)); }
+.card.final {
+  border-color: #10b981; background: linear-gradient(90deg, rgba(16,185,129,.18), rgba(15,23,42,.9));
+  animation: pulse 1.4s ease-in-out 2;
+}
+.card.final .number { border-color: #10b981; color: #6ee7b7; }
+.badge { padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+        white-space: nowrap; }
+.badge.exploring { background: #1e293b; color: #94a3b8; }
+.badge.correct-early { background: #451a03; color: #fbbf24; }
+.badge.final { background: #064e3b; color: #6ee7b7; animation: pop .4s ease; }
+.empty { color: #4b5568; text-align: center; padding: 60px 0; font-size: 13px; }
+.winner-banner {
+  max-width: 1300px; margin: 18px auto 0; text-align: center; padding: 14px;
+  border-radius: 14px; border: 1px solid #17663f; background: #0b2e20;
+  color: #6ee7b7; font-weight: 700; font-size: 15px; animation: pop .5s ease;
+  display: none;
+}
+.winner-banner.show { display: block; }
+.stats-row { display: flex; gap: 10px; margin-top: 12px; }
+.mini-stat { flex: 1; border: 1px solid #263449; border-radius: 10px;
+            padding: 8px 10px; background: rgba(15,23,42,.5); }
+.mini-stat-label { font-size: 9.5px; color: #64748b; text-transform: uppercase; }
+.mini-stat-value { font-size: 16px; font-weight: 750; margin-top: 2px; }
+@media (max-width: 900px) {
+  .arena { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="title">🧠 Agent Journey — Curated vs Uncurated</div>
+    <div class="subtitle">Same question, same servers, different tool surface</div>
+  </div>
+  <div class="controls">
+    <button class="reset-btn" id="resetBtn">↺ Reset</button>
+    <div class="live"><span class="dot"></span>LIVE</div>
+  </div>
+</div>
+
+<div class="mission">
+  <div class="mission-label">Current mission</div>
+  <div class="mission-text" id="missionText">Checkout felt off yesterday, can you take a look?</div>
+</div>
+
+<div class="surface" id="surfacePanel">
+  <div class="surface-head">
+    <div class="surface-title">📦 What each agent had to read before deciding anything</div>
+    <div class="surface-sub">This is true before either one makes a single tool call — no model behavior required</div>
+  </div>
+  <div class="surface-cols">
+    <div class="surface-col">
+      <div class="surface-label red">UNCURATED</div>
+      <div class="surface-big" id="surfToolsU">—</div>
+      <div class="surface-unit">tools advertised</div>
+      <div class="surface-bar"><div class="surface-fill red" id="surfBarU" style="width:0%"></div></div>
+      <div class="surface-detail"><span id="surfCharsU">—</span> characters · ~<span id="surfTokensU">—</span> tokens</div>
+    </div>
+    <div class="surface-vs">
+      <div class="surface-ratio" id="surfRatio">—×</div>
+      <div class="surface-ratio-label">more to read</div>
+    </div>
+    <div class="surface-col">
+      <div class="surface-label green">CURATED</div>
+      <div class="surface-big" id="surfToolsC">—</div>
+      <div class="surface-unit">tools advertised</div>
+      <div class="surface-bar"><div class="surface-fill green" id="surfBarC" style="width:0%"></div></div>
+      <div class="surface-detail"><span id="surfCharsC">—</span> characters · ~<span id="surfTokensC">—</span> tokens</div>
+    </div>
+  </div>
+  <div class="surface-footnote">Same servers. Same question. The only thing that changed is how much the model had to read first.</div>
+</div>
+
+<div class="race-label">Now let's see what each agent actually does with that</div>
+
+<div class="arena">
+  <div class="col uncurated">
+    <div class="col-head">
+      <div class="col-title">🔴 UNCURATED — 58 tools</div>
+      <div class="col-count"><span id="countU">0</span> calls</div>
+    </div>
+    <div id="journeyU" class="journey"><div class="empty">Waiting for agent activity…</div></div>
+    <div class="stats-row">
+      <div class="mini-stat"><div class="mini-stat-label">Servers touched</div><div class="mini-stat-value" id="serversU">0</div></div>
+      <div class="mini-stat"><div class="mini-stat-label">Steps to answer</div><div class="mini-stat-value" id="stepsU">—</div></div>
+    </div>
+  </div>
+
+  <div class="col curated">
+    <div class="col-head">
+      <div class="col-title">🟢 CURATED — 8 tools</div>
+      <div class="col-count"><span id="countC">0</span> calls</div>
+    </div>
+    <div id="journeyC" class="journey"><div class="empty">Waiting for agent activity…</div></div>
+    <div class="stats-row">
+      <div class="mini-stat"><div class="mini-stat-label">Servers touched</div><div class="mini-stat-value" id="serversC">0</div></div>
+      <div class="mini-stat"><div class="mini-stat-label">Steps to answer</div><div class="mini-stat-value" id="stepsC">—</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="winner-banner" id="winnerBanner"></div>
+
+<script>
+async function loadSurface() {
+  try {
+    const res = await fetch("/surface");
+    const s = await res.json();
+    document.getElementById("surfToolsU").textContent = s.uncurated.tools;
+    document.getElementById("surfCharsU").textContent = s.uncurated.chars.toLocaleString();
+    document.getElementById("surfTokensU").textContent = s.uncurated.tokens.toLocaleString();
+    document.getElementById("surfToolsC").textContent = s.curated.tools;
+    document.getElementById("surfCharsC").textContent = s.curated.chars.toLocaleString();
+    document.getElementById("surfTokensC").textContent = s.curated.tokens.toLocaleString();
+    const ratio = (s.uncurated.chars / Math.max(1, s.curated.chars));
+    document.getElementById("surfRatio").textContent = ratio.toFixed(1) + "×";
+    // Animate the bars in on a slight delay so it visibly "fills" rather
+    // than snapping straight to full width.
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        document.getElementById("surfBarU").style.width = "100%";
+        document.getElementById("surfBarC").style.width =
+          Math.max(6, (s.curated.chars / s.uncurated.chars) * 100) + "%";
+      }, 200);
+    });
+  } catch (e) { console.error("surface load failed", e); }
+}
+
+let sinceU = 0, sinceC = 0;
+let eventsU = [], eventsC = [];
+
+async function poll() {
+  try {
+    const res = await fetch(`/events?sinceU=${sinceU}&sinceC=${sinceC}`);
+    const data = await res.json();
+    if (data.uncurated.events.length) {
+      eventsU.push(...data.uncurated.events);
+      sinceU = data.uncurated.last;
+    }
+    if (data.curated.events.length) {
+      eventsC.push(...data.curated.events);
+      sinceC = data.curated.last;
+    }
+    if (data.uncurated.events.length || data.curated.events.length) render();
+  } catch (e) { console.error(e); }
+}
+
+function cardClass(ev) {
+  if (ev.final) return "final";
+  if (ev.correct) return "correct-early";
+  return "exploring";
+}
+function badgeText(ev) {
+  if (ev.final) return "🎯 FINAL ANSWER";
+  if (ev.correct) return "correct tool — still exploring";
+  return "exploring";
+}
+function badgeIcon(ev) {
+  return ev.final ? "🎯" : (ev.correct ? "◆" : "🔧");
+}
+
+function renderColumn(containerId, countId, serversId, stepsId, events) {
+  const container = document.getElementById(containerId);
+  if (!events.length) return;
+  container.innerHTML = "";
+  events.forEach((ev, i) => {
+    const step = document.createElement("div");
+    step.className = "step";
+    step.innerHTML = `
+      <div class="number">${i + 1}</div>
+      <div class="card ${cardClass(ev)}">
+        <div>
+          <div class="tool">${badgeIcon(ev)} ${ev.tool}</div>
+          <div class="server">${ev.server}</div>
+        </div>
+        <div class="badge ${cardClass(ev)}">${badgeText(ev)}</div>
+      </div>`;
+    container.appendChild(step);
+  });
+  document.getElementById(countId).textContent = events.length;
+  document.getElementById(serversId).textContent =
+    new Set(events.map(e => e.server)).size;
+  const finalIdx = events.findIndex(e => e.final);
+  document.getElementById(stepsId).textContent =
+    finalIdx >= 0 ? (finalIdx + 1) : "—";
+}
+
+function checkWinner() {
+  const finalU = eventsU.findIndex(e => e.final);
+  const finalC = eventsC.findIndex(e => e.final);
+  const banner = document.getElementById("winnerBanner");
+  if (finalU < 0 || finalC < 0) { banner.className = "winner-banner"; return; }
+  const stepsU = finalU + 1, stepsC = finalC + 1;
+  let text;
+  if (stepsC < stepsU) {
+    text = `🏆 Curated reached the right tool in ${stepsC} step${stepsC>1?'s':''} — Uncurated needed ${stepsU}.`;
+  } else if (stepsU < stepsC) {
+    text = `Uncurated actually reached it faster this time (${stepsU} vs ${stepsC}) — model behavior varies run to run.`;
+  } else {
+    text = `Both reached the right tool in ${stepsU} step${stepsU>1?'s':''} this run.`;
+  }
+  banner.textContent = text;
+  banner.className = "winner-banner show";
+}
+
+function render() {
+  renderColumn("journeyU", "countU", "serversU", "stepsU", eventsU);
+  renderColumn("journeyC", "countC", "serversC", "stepsC", eventsC);
+  checkWinner();
+}
+
+document.getElementById("resetBtn").addEventListener("click", async () => {
+  await fetch("/reset");
+  eventsU = []; eventsC = []; sinceU = 0; sinceC = 0;
+  document.getElementById("journeyU").innerHTML = '<div class="empty">Waiting for agent activity…</div>';
+  document.getElementById("journeyC").innerHTML = '<div class="empty">Waiting for agent activity…</div>';
+  document.getElementById("countU").textContent = "0";
+  document.getElementById("countC").textContent = "0";
+  document.getElementById("serversU").textContent = "0";
+  document.getElementById("serversC").textContent = "0";
+  document.getElementById("stepsU").textContent = "—";
+  document.getElementById("stepsC").textContent = "—";
+  document.getElementById("winnerBanner").className = "winner-banner";
+});
+
+setInterval(poll, 250);
+poll();
+loadSurface();
+</script>
+</body>
+</html>

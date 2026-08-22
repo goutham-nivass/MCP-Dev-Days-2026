@@ -1,0 +1,162 @@
+[21:42:25] incidents    -> tools/call  list_services
+[21:42:25] incidents    <- response
+[21:42:25] incidents    -> tools/call  get_slo
+[21:42:25] incidents    <- response
+[21:42:25] cloudops-stub -> tools/call  list_alerts
+[21:42:25] cloudops-stub <- response
+[21:42:25] cloudops-stub -> tools/call  query_logs
+[21:42:25] cloudops-stub <- response
+[21:42:47] incidents    -> tools/call  search_incidents
+[21:42:47] incidents    <- response
+[21:48:17] incidents    -> tools/call  get_slo
+[21:48:17] incidents    <- response
+[21:48:17] cloudops-stub -> tools/call  query_logs
+[21:48:17] cloudops-stub <- response
+[21:48:17] cloudops-stub -> tools/call  list_alerts
+[21:48:17] cloudops-stub <- response
+[21:48:17] incidents    -> tools/call  search_incidents
+[21:48:17] incidents    <- response
+[21:48:23] cloudops-stub -> tools/call  query_logs
+[21:48:23] cloudops-stub <- response
+[21:48:23] cloudops-stub -> tools/call  query_logs
+[21:48:23] cloudops-stub <- response
+[21:48:28] cloudops-stub -> tools/call  get_service_health
+[21:48:28] cloudops-stub <- response
+[21:51:26] incidents    -> tools/call  list_services
+[21:51:26] incidents    <- response
+[21:51:28] incidents    -> tools/call  get_slo
+[21:51:28] incidents    <- response
+[21:51:28] incidents    -> tools/call  get_slo
+[21:51:28] incidents    <- response
+[21:51:28] incidents    -> tools/call  get_slo
+[21:51:28] incidents    <- response
+[21:51:28] incidents    -> tools/call  get_slo
+[21:51:28] incidents    <- response
+[21:54:20] github-stub  -> tools/call  search_code
+[21:54:20] github-stub  <- response
+[21:54:45] cloudops-stub -> tools/call  query_logs
+[21:54:45] cloudops-stub <- response
+[21:56:26] incidents    -> tools/call  get_slo
+[21:56:26] incidents    <- response
+[21:56:40] incidents    -> tools/call  search_incidents
+[21:56:40] incidents    <- response
+[21:56:40] cloudops-stub -> tools/call  query_logs
+[21:56:40] cloudops-stub <- response
+[21:56:40] incidents    -> tools/call  get_slo
+[21:56:40] incidents    <- response
+[21:57:00] cloudops-stub -> tools/call  get_service_health
+[21:57:00] cloudops-stub <- response
+[21:57:00] cloudops-stub -> tools/call  list_alerts
+[21:57:00] cloudops-stub <- response
+[21:57:00] incidents    -> tools/call  get_slo
+[21:57:00] incidents    <- response
+[22:20:10] incidents    -> tools/call  get_slo
+[22:20:10] incidents    <- response
+[22:22:18] cloudops-stub -> tools/call  get_service_health
+[22:22:18] cloudops-stub <- response
+[22:22:18] cloudops-stub -> tools/call  list_alerts
+[22:22:18] cloudops-stub <- response
+[22:22:18] incidents    -> tools/call  search_incidents
+[22:22:18] incidents    <- response
+[22:22:22] cloudops-stub -> tools/call  query_logs
+[22:22:22] cloudops-stub <- response
+[22:22:24] cloudops-stub -> tools/call  query_logs
+[22:22:24] cloudops-stub <- response
+[22:23:37] incidents    -> tools/call  list_services
+[22:23:37] incidents    <- response
+[22:23:40] incidents    -> tools/call  search_incidents
+[22:23:40] incidents    <- response
+[22:23:40] incidents    -> tools/call  get_slo
+[22:23:40] incidents    <- response
+[22:23:40] cloudops-stub -> tools/call  list_alerts
+[22:23:40] cloudops-stub <- response
+[22:23:40] cloudops-stub -> tools/call  query_logs
+[22:23:40] cloudops-stub <- response
+[22:30:37] cloudops-stub -> tools/call  get_service_health
+[22:30:37] cloudops-stub <- response
+[22:30:37] incidents    -> tools/call  get_slo
+[22:30:37] incidents    <- response
+[22:30:37] cloudops-stub -> tools/call  list_alerts
+[22:30:37] cloudops-stub <- response
+[22:30:37] cloudops-stub -> tools/call  query_logs
+[22:30:37] cloudops-stub <- response
+[22:33:45] incidents    -> tools/call  search_incidents
+[22:33:45] incidents    <- response
+[22:33:45] cloudops-stub -> tools/call  query_logs
+[22:33:45] cloudops-stub <- response
+[22:33:45] cloudops-stub -> tools/call  get_service_health
+[22:33:45] cloudops-stub <- response
+[22:33:45] cloudops-stub -> tools/call  list_alerts
+[22:33:45] cloudops-stub <- response
+[22:33:57] incidents    -> tools/call  search_incidents
+[22:33:57] incidents    <- response
+[22:33:57] incidents    -> tools/call  get_slo
+[22:33:57] incidents    <- response
+[22:33:57] cloudops-stub -> tools/call  get_service_health
+[22:33:57] cloudops-stub <- response
+[22:33:57] cloudops-stub -> tools/call  list_alerts
+[22:33:57] cloudops-stub <- response
+[22:37:18] cloudops-stub -> tools/call  query_logs
+[22:37:18] cloudops-stub <- response
+[22:37:18] incidents    -> tools/call  get_slo
+[22:37:18] incidents    <- response
+[22:37:18] incidents    -> tools/call  search_incidents
+[22:37:18] incidents    <- response
+[22:41:56] incidents    -> initialize
+[22:41:56] incidents    <- response
+[22:41:56] incidents    -> notifications/initialized
+[22:41:56] incidents    -> tools/list
+[22:41:56] incidents    <- response
+[22:44:08] cloudops-stub -> initialize
+[22:44:08] cloudops-stub <- response
+[22:44:08] cloudops-stub -> notifications/initialized
+[22:44:08] cloudops-stub -> tools/list
+[22:44:08] cloudops-stub <- response
+[22:44:10] cloudops-stub -> tools/call  query_logs
+[22:44:10] cloudops-stub <- response
+[22:44:11] cloudops-stub -> tools/call  get_service_health
+[22:44:11] cloudops-stub <- response
+[22:44:12] incidents    -> tools/call  get_slo
+[22:44:12] incidents    <- response
+[22:44:14] cloudops-stub -> tools/call  list_alerts
+[22:44:14] cloudops-stub <- response
+[22:51:19] incidents    -> initialize
+[22:51:19] incidents    <- response
+[22:51:19] incidents    -> notifications/initialized
+[22:51:19] incidents    -> tools/list
+[22:51:19] incidents    <- response
+[22:51:21] github-stub  -> initialize
+[22:51:21] github-stub  <- response
+[22:51:21] github-stub  -> notifications/initialized
+[22:51:21] github-stub  -> tools/list
+[22:51:21] github-stub  <- response
+[22:51:22] filesystem-stub -> initialize
+[22:51:22] filesystem-stub <- response
+[22:51:22] filesystem-stub -> notifications/initialized
+[22:51:22] filesystem-stub -> tools/list
+[22:51:22] filesystem-stub <- response
+[22:51:25] cloudops-stub -> initialize
+[22:51:25] cloudops-stub <- response
+[22:51:25] cloudops-stub -> notifications/initialized
+[22:51:25] cloudops-stub -> tools/list
+[22:51:25] cloudops-stub <- response
+[22:52:10] cloudops-stub -> tools/call  list_alerts
+[22:52:10] cloudops-stub <- response
+[22:52:12] cloudops-stub -> tools/call  get_service_health
+[22:52:12] cloudops-stub <- response
+[22:52:14] incidents    -> tools/call  get_slo
+[22:52:14] incidents    <- response
+[22:52:15] cloudops-stub -> tools/call  query_logs
+[22:52:15] cloudops-stub <- response
+[22:52:16] filesystem-stub -> tools/call  read_file
+[22:52:16] filesystem-stub <- response
+[22:52:28] github-stub  -> tools/call  search_code
+[22:52:28] github-stub  <- response
+[22:53:01] incidents    -> tools/call  get_slo
+[22:53:01] incidents    <- response
+[22:53:01] cloudops-stub -> tools/call  get_service_health
+[22:53:01] cloudops-stub <- response
+[22:53:01] cloudops-stub -> tools/call  list_alerts
+[22:53:01] cloudops-stub <- response
+[22:53:01] cloudops-stub -> tools/call  query_logs
+[22:53:01] cloudops-stub <- response
